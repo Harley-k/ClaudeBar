@@ -178,7 +178,9 @@ let project = Project(
                 ]
             )
         ),
-    ]
-    // The ClaudeBar scheme and the modules' schemes are in ../Workspace.swift: they also run
-    // tests from the ClaudeBarKit project, which a project's own scheme can't reference.
+    ],
+    // SwiftUI and AppLocalization read the strings directly. Do not generate
+    // Swift identifiers from user-visible English keys: case and punctuation
+    // variants such as "Used" and "used" would collide.
+    resourceSynthesizers: [ResourceSynthesizer].default.filter { $0.parser != .strings }
 )
