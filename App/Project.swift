@@ -35,7 +35,7 @@ let project = Project(
         // Every scheme is declared in ../Workspace.swift; an automatic one for the app target
         // would duplicate the workspace's ClaudeBar scheme.
         automaticSchemesOptions: .disabled,
-        defaultKnownRegions: ["en"],
+        defaultKnownRegions: ["en", "zh-Hans"],
         developmentRegion: "en"
     ),
     settings: .settings(
