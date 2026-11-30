@@ -141,7 +141,7 @@ private struct MenuBarProviderCard: View {
                 }
             }
             if provider.isPaused || quotas.isEmpty {
-                Text(provider.isPaused ? "Enable this provider in Providers to show its usage." : "Waiting for quota data… Your choices are saved.")
+                Text(AppLocalization.text(provider.isPaused ? "Enable this provider in Providers to show its usage." : "Waiting for quota data… Your choices are saved."))
                     .font(theme.font(size: 11))
                     .foregroundStyle(theme.textSecondary)
                     .padding(.top, 10)
