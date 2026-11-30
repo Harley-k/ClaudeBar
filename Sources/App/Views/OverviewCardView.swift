@@ -178,7 +178,7 @@ private struct OverviewQuotaLineView: View {
             // caps itself there — so "2d 1h" fits the held column that the
             // full "Resets in 1d 18h 59m" would spill out of.
             if let reset = quota.resetDescription ?? quota.resetText {
-                Text(reset)
+                Text(QuotaCardText.localizedReset(reset))
                     .popoverFont(9, weight: .medium)
                     .foregroundStyle(theme.textTertiary)
                     .lineLimit(1)
@@ -310,7 +310,7 @@ struct OverviewCardView: View {
             .popoverFont(10, weight: .semibold)
             .foregroundStyle(theme.textPrimary)
             if let reset = quota.resetTimestampDescription ?? quota.resetText {
-                Text(reset)
+                Text(QuotaCardText.localizedReset(reset))
                     .popoverFont(9, weight: .medium)
                     .foregroundStyle(theme.textTertiary)
                     .lineLimit(1)
