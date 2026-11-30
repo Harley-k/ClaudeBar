@@ -41,7 +41,7 @@ struct GeneralPane: View {
 
                 SettingsRow(
                     title: "All Page Style",
-                    subtitle: "How each provider reads on the All page. Rings answer \"which one runs out first\"; bars show every quota, lined up."
+                    subtitle: "How each provider reads on the All page. Rings answer “which one runs out first”; bars show every quota, lined up."
                 ) {
                     SettingsSegmentedControl(
                         options: AllPageStyle.allCases,
