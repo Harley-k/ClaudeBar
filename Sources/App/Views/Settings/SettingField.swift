@@ -14,18 +14,18 @@ struct SettingField: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(setting.label).font(.callout).foregroundStyle(theme.textSecondary)
+            Text(AppLocalization.text(setting.label)).font(.callout).foregroundStyle(theme.textSecondary)
             switch setting.kind {
             case .choice(let options):
-                Picker(setting.label, selection: $value) {
-                    ForEach(options) { Text($0.label).tag($0.id) }
+                Picker(AppLocalization.text(setting.label), selection: $value) {
+                    ForEach(options) { Text(AppLocalization.text($0.label)).tag($0.id) }
                 }
                 .labelsHidden()
             case .secret:
-                SecureField(secretPlaceholder ?? setting.label, text: $value)
+                SecureField(AppLocalization.text(secretPlaceholder ?? setting.label), text: $value)
                     .textFieldStyle(.roundedBorder)
             case .text, .path:
-                TextField(setting.default ?? setting.label, text: $value)
+                TextField(setting.default ?? AppLocalization.text(setting.label), text: $value)
                     .textFieldStyle(.roundedBorder)
             }
         }
