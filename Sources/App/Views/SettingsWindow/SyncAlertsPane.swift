@@ -20,7 +20,7 @@ struct SyncAlertsPane: View {
             SettingsCard {
                 SettingsRow(
                     title: "Background Sync",
-                    subtitle: "Keep the menu-bar number fresh in the background. \"Off\" updates only when you open the menu. Never refreshes faster than once a minute."
+                    subtitle: "Keep the menu-bar number fresh in the background. “Off” updates only when you open the menu. Never refreshes faster than once a minute."
                 ) {
                     Text(settings.refreshInterval.label)
                         .font(theme.font(size: 11, weight: .semibold))
