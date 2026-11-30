@@ -38,7 +38,7 @@ struct QuotaCardView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             // Label
-            Text(quota.quotaType.displayName)
+            Text(AppLocalization.text(quota.quotaType.displayName))
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
