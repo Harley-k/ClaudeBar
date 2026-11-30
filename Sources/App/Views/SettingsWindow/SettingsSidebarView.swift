@@ -66,7 +66,7 @@ struct SettingsSidebarView: View {
                 let sections = group.sections.filter { visibleSections.contains($0) }
 
                 if !sections.isEmpty {
-                    Text(group.title.uppercased())
+                    Text(AppLocalization.text(group.title).uppercased())
                         .font(theme.font(size: 9, weight: .semibold))
                         .foregroundStyle(theme.textTertiary)
                         .tracking(1.2)
@@ -136,7 +136,7 @@ private struct SidebarItem: View {
                         .foregroundStyle(isSelected && theme.id != "cli" ? .white : theme.textSecondary)
                 }
 
-                Text(section.title)
+                Text(AppLocalization.text(section.title))
                     .font(theme.font(size: 13, weight: theme.isOutlined ? .bold : .medium))
                     .foregroundStyle(isSelected ? (theme.isOutlined ? theme.glassBackground : theme.textPrimary) : theme.textSecondary)
 
