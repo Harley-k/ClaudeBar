@@ -117,12 +117,12 @@ private struct ProviderListRow: View {
     @State private var isHovering = false
 
     private var statusText: String {
-        guard tab.isEnabled else { return "Disabled" }
+        guard tab.isEnabled else { return AppLocalization.text("Disabled") }
         if restWhenEmpty.isResting(tab.provider) { return RestText.row }
         let updated = tab.logins.compactMap { $0.snapshot?.capturedAt }.max()
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .abbreviated
-        let when = updated.map { "Updated \(formatter.localizedString(for: $0, relativeTo: Date()))" } ?? "No data yet"
+        let when = updated.map { "Updated \(formatter.localizedString(for: $0, relativeTo: Date()))" } ?? AppLocalization.text("No data yet")
         return tab.logins.count > 1 ? "\(tab.logins.count) accounts · \(when)" : when
     }
 
@@ -246,7 +246,7 @@ private struct ProviderDetailView: View {
                             .font(theme.font(size: 21, weight: .bold))
                             .foregroundStyle(theme.textPrimary)
 
-                        Text(tab.isEnabled ? "Enabled" : "Disabled")
+                        Text(AppLocalization.text(tab.isEnabled ? "Enabled" : "Disabled"))
                             .font(theme.font(size: 11, weight: .semibold))
                             .foregroundStyle(tab.isEnabled ? theme.statusHealthy : theme.textTertiary)
                     }
