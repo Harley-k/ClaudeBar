@@ -65,6 +65,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         guard !query.isEmpty else { return allCases }
         return allCases.filter { section in
             section.title.lowercased().contains(query)
+                || AppLocalization.text(section.title).lowercased().contains(query)
                 || section.searchKeywords.contains { $0.contains(query) }
         }
     }
