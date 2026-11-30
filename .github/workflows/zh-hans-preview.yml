@@ -1,0 +1,53 @@
+name: Build Simplified Chinese preview
+
+on:
+  push:
+    branches: [feat/zh-hans-ui]
+    paths: ['.github/workflows/zh-hans-preview.yml', 'App/**', 'Sources/**', 'scripts/check-zh-hans.sh']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zh-hans-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.repository == 'Harley-k/ClaudeBar'
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check translated resources
+        run: bash scripts/check-zh-hans.sh
+      - name: Install build dependencies
+        run: |
+          brew update --quiet
+          brew install --cask tuist
+          tuist install
+          tuist generate --no-open
+          bash scripts/fix-swiftterm-metal.sh
+      - name: Build separate debug application
+        run: |
+          xcodebuild build -scheme ClaudeBar -workspace ClaudeBar.xcworkspace \
+            -configuration Debug -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath .derivedData -skipMacroValidation
+      - name: Check and archive the app
+        run: |
+          app='.derivedData/Build/Products/Debug/ClaudeBar.app'
+          test -f "$app/Contents/Resources/zh-Hans.lproj/Localizable.strings"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")" = com.tddworks.claudebar.debug
+          codesign --verify --deep --strict "$app"
+          ditto -c -k --keepParent "$app" ClaudeBar-zh-Hans.zip
+          shasum -a 256 ClaudeBar-zh-Hans.zip > ClaudeBar-zh-Hans.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeBar-zh-Hans-macOS-arm64
+          path: |
+            ClaudeBar-zh-Hans.zip
+            ClaudeBar-zh-Hans.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
