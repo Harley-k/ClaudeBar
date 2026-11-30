@@ -74,7 +74,7 @@
 "Import…" = "导入…";
 "Include Beta Versions" = "包含测试版";
 "Install CLI or check configuration" = "请安装命令行工具或检查配置";
-"Keep the menu-bar number fresh in the background. \"Off\" updates only when you open the menu. Never refreshes faster than once a minute." = "在后台更新菜单栏额度。关闭后仅打开菜单时更新，最快每分钟刷新一次。";
+"Keep the menu-bar number fresh in the background. “Off” updates only when you open the menu. Never refreshes faster than once a minute." = "在后台更新菜单栏额度。关闭后仅打开菜单时更新，最快每分钟刷新一次。";
 "Last 30 days" = "最近 30 天";
 "Last checked: %@" = "上次检查：%@";
 "Last year" = "过去一年";
@@ -213,3 +213,4 @@
 "Syncing..." = "同步中";
 "NOT SET UP" = "未配置";
 "NO DATA" = "暂无数据";
+"How each provider reads on the All page. Rings answer “which one runs out first”; bars show every quota, lined up." = "设置总览里各服务商的显示方式。环形图显示最先用完的额度，条形图逐项列出所有额度。";
