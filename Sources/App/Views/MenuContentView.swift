@@ -410,7 +410,7 @@ struct MenuContentView: View {
     private var scoreLine: ScoreLine {
         let tabs = monitor.tabs
         if showsAll {
-            return ScoreLine(providerName: "All", status: statusText,
+            return ScoreLine(providerName: AppLocalization.text("All"), status: statusText,
                              quotas: overview.tightest.map { [$0] } ?? [], tab: 0)
         }
         let index = tabs.firstIndex { $0.contains(selectedProviderId) } ?? 0
@@ -517,7 +517,7 @@ struct MenuContentView: View {
     }
 
     private var headerSubtitle: String {
-        theme.tagline ?? "AI Usage Monitor"
+        theme.tagline ?? AppLocalization.text("AI Usage Monitor")
     }
 
     /// What the header pill says — the monitor's word for the selected tab.
@@ -591,10 +591,10 @@ struct MenuContentView: View {
     private var updateAvailableHelpText: String {
         #if ENABLE_SPARKLE
         if let version = sparkleUpdater?.availableVersion, sparkleUpdater?.isUpdateAvailable == true {
-            return "Update available: v\(version)"
+            return AppLocalization.format("Update available: v%@", version)
         }
         #endif
-        return "Settings (⌘,)"
+        return AppLocalization.text("Settings (⌘,)")
     }
 
     // MARK: - Provider Pills
@@ -839,7 +839,7 @@ struct MenuContentView: View {
     /// on the single login's card.
     @ViewBuilder
     private func accountMenu(_ account: Account, in tab: ProductTab) -> some View {
-        Button(account.isPaused ? "Resume" : "Pause") { pauseOrResume(account) }
+        Button(AppLocalization.text(account.isPaused ? "Resume" : "Pause")) { pauseOrResume(account) }
         if tab.provider.inUse?.canBeInUse(account) == true {
             Divider()
             Button("Use for New Terminal Sessions") { newSessions.use(account) }
@@ -898,7 +898,7 @@ struct MenuContentView: View {
 
     /// What a paused login last showed — a fact about the past, never a status.
     private func pausedDetail(of account: Account) -> String {
-        guard let snapshot = monitor.usage(of: account) else { return "No usage yet" }
+        guard let snapshot = monitor.usage(of: account) else { return AppLocalization.text("No usage yet") }
         let when = "last seen \(snapshot.ageDescription)"
         guard let lowest = snapshot.lowestQuota else { return when }
         return "\(when) · \(Int(lowest.percentRemaining))% \(lowest.quotaType.displayName)"
@@ -1500,7 +1500,7 @@ struct MenuContentView: View {
             // Dashboard Button
             WrappedActionButton(
                 icon: "safari.fill",
-                label: "Dashboard",
+                label: AppLocalization.text("Dashboard"),
                 gradient: theme.accentGradient
             ) {
                 if let url = selectedLogin.flatMap(monitor.dashboardURL(of:)) {
@@ -1513,7 +1513,7 @@ struct MenuContentView: View {
             // Refresh Button — always here, a ? block in the header or not.
             WrappedActionButton(
                 icon: isCurrentlyRefreshing ? "arrow.trianglehead.2.counterclockwise.rotate.90" : "arrow.clockwise",
-                label: isCurrentlyRefreshing ? "Syncing" : "Refresh",
+                label: AppLocalization.text(isCurrentlyRefreshing ? "Syncing" : "Refresh"),
                 gradient: theme.accentGradient,
                 isLoading: isCurrentlyRefreshing,
                 action: refreshNow
@@ -1717,7 +1717,7 @@ struct AllProvidersPill: View {
     let action: () -> Void
 
     var body: some View {
-        ProviderPill(providerId: "all", providerName: "All", isSelected: isSelected, hasData: true,
+        ProviderPill(providerId: "all", providerName: AppLocalization.text("All"), isSelected: isSelected, hasData: true,
                      symbol: "square.grid.2x2.fill", action: action)
     }
 }
@@ -1740,7 +1740,7 @@ struct LeaderboardPill: View {
     let action: () -> Void
 
     var body: some View {
-        ProviderPill(providerId: "leaderboard", providerName: "Leaderboard", isSelected: isSelected, hasData: true,
+        ProviderPill(providerId: "leaderboard", providerName: AppLocalization.text("Leaderboard"), isSelected: isSelected, hasData: true,
                      symbol: "trophy.fill", action: action)
     }
 }
@@ -1880,8 +1880,8 @@ struct WrappedStatCard: View {
     }
 
     private var valueCaption: String {
-        if isCappedSpend { return "Spent" }
-        if quota.isDollarBased { return "Remaining" }
+        if isCappedSpend { return AppLocalization.text("Spent") }
+        if quota.isDollarBased { return AppLocalization.text("Remaining") }
         return QuotaCardText.caption(mode: effectiveDisplayMode, isOutlined: false)
     }
 
@@ -2006,7 +2006,7 @@ struct WrappedStatCard: View {
                         Image(systemName: "clock.fill")
                             .popoverFont(7)
 
-                        Text(resetText)
+                        Text(QuotaCardText.localizedReset(resetText))
                             .popoverFont(8, weight: .medium)
                     }
                     .foregroundStyle(theme.textTertiary)
