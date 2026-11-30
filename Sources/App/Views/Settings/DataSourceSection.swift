@@ -100,7 +100,7 @@ struct DataSourceSection: View {
 
                 Picker("", selection: $kind) {
                     ForEach(text.choices, id: \.kind) { choice in
-                        Text(choice.label).tag(choice.kind)
+                        Text(AppLocalization.text(choice.label)).tag(choice.kind)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -210,12 +210,12 @@ struct DataSourceSection: View {
                 .frame(width: 16)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(choice.label)
+                Text(AppLocalization.text(choice.label))
                     .font(theme.font(size: 10, weight: .semibold))
                     .foregroundStyle(picked ? theme.textPrimary : theme.textSecondary)
 
                 if let summary = choice.summary {
-                    Text(summary)
+                    Text(AppLocalization.text(summary))
                         .font(theme.font(size: 9, weight: .medium))
                         .foregroundStyle(theme.textTertiary)
                 }
