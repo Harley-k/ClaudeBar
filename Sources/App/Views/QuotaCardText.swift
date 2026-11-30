@@ -7,8 +7,8 @@ import Quotas
 enum QuotaCardText {
     /// The word beside a quota's percentage.
     static func caption(mode: UsageDisplayMode, isOutlined: Bool) -> String {
-        guard isOutlined else { return mode.displayLabel }
-        return mode == .used ? "used" : "left"
+        guard isOutlined else { return AppLocalization.text(mode.displayLabel) }
+        return AppLocalization.text(mode == .used ? "used" : "left")
     }
 
     /// The big number an outlined theme prints on a quota card, and the
@@ -21,10 +21,10 @@ enum QuotaCardText {
 
     static func headline(for quota: UsageQuota, mode: UsageDisplayMode) -> Headline {
         if let used = quota.formattedDollarUsed, let cap = quota.formattedDollarCap {
-            return Headline(number: used, caption: "of \(cap)")
+            return Headline(number: used, caption: AppLocalization.format("of %@", cap))
         }
         if let balance = quota.formattedDollarRemaining {
-            return Headline(number: balance, caption: "left")
+            return Headline(number: balance, caption: AppLocalization.text("left"))
         }
         return Headline(
             number: "\(Int(quota.displayPercent(mode: mode)))%",
@@ -36,8 +36,8 @@ enum QuotaCardText {
     /// month, an API cost is just what was spent.
     static func spentLabel(for kind: CostUsage.Kind) -> String {
         switch kind {
-        case .extraUsage: "SPENT THIS MONTH"
-        case .apiCost: "SPENT"
+        case .extraUsage: AppLocalization.text("SPENT THIS MONTH")
+        case .apiCost: AppLocalization.text("SPENT")
         }
     }
 
@@ -47,15 +47,15 @@ enum QuotaCardText {
     static func forecastLine(for quota: UsageQuota, at now: Date = Date()) -> String? {
         switch quota.forecast(at: now) {
         case nil: nil
-        case .lastsUntilReset: "Lasts until it resets"
+        case .lastsUntilReset: AppLocalization.text("Lasts until it resets")
         case .runsOut(let runsOutIn, let beforeReset):
-            "Runs out in \(duration(runsOutIn)) — \(duration(beforeReset)) before it resets"
+            AppLocalization.format("Runs out in %@ — %@ before it resets", duration(runsOutIn), duration(beforeReset))
         }
     }
 
     /// The tooltip every forecast line carries: it is the window's average,
     /// not a promise about the next burst.
-    static let forecastQualifier = "at this pace"
+    static var forecastQualifier: String { AppLocalization.text("at this pace") }
 
     /// A compact duration: *42s*, *38m*, *3h*, *1h 12m*, *2d 5h*.
     static func duration(_ duration: Duration) -> String {
@@ -82,6 +82,12 @@ enum QuotaCardText {
         return words.prefix(1).uppercased() + words.dropFirst()
     }
 
+    static func localizedReset(_ text: String) -> String {
+        let line = ResetLine(text)
+        guard let time = line.time else { return text }
+        return line.lead + " " + time
+    }
+
     /// A reset line split into its lead ("Resets in") and its time
     /// ("2h 4m"), which an outlined theme sets in bold.
     struct ResetLine: Equatable {
@@ -90,7 +96,7 @@ enum QuotaCardText {
 
         init(_ text: String) {
             for lead in ["Resets in ", "Resets "] where text.hasPrefix(lead) {
-                self.lead = String(lead.dropLast())
+                self.lead = AppLocalization.text(String(lead.dropLast()))
                 self.time = String(text.dropFirst(lead.count))
                 return
             }
@@ -112,7 +118,7 @@ enum QuotaLineText {
     /// The quota's word: its compact title, or its type's name — with the
     /// login's name first when several logins need telling apart.
     static func title(_ quota: UsageQuota, login: String? = nil, shown: (String) -> String = { $0 }) -> String {
-        let name = QuotaLabel(quota).name
+        let name = AppLocalization.text(QuotaLabel(quota).name)
         return login.map { "\(shown($0)) · \(name)" } ?? name
     }
 
