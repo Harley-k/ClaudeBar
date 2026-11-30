@@ -765,8 +765,8 @@ extension ProviderBadgeState {
 
     /// The header pill's text in `theme`'s own words for a quota's status.
     func badgeText(in theme: any AppThemeProvider) -> String {
-        if case .quota(let status) = self { return theme.statusWord(for: status) }
-        return badgeText
+        if case .quota(let status) = self { return AppLocalization.text(theme.statusWord(for: status)) }
+        return AppLocalization.text(badgeText)
     }
 
     /// Pill accent color, resolved against the active theme.
