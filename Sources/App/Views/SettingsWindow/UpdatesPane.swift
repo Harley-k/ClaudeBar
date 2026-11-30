@@ -108,7 +108,7 @@ struct UpdatesPane: View {
 
     private var lastCheckText: String {
         if let lastCheck = sparkleUpdater?.lastUpdateCheckDate {
-            return "Last checked: \(lastCheck.formatted(date: .abbreviated, time: .shortened))"
+            return AppLocalization.format("Last checked: %@", lastCheck.formatted(date: .abbreviated, time: .shortened))
         } else {
             return "Not checked yet"
         }
