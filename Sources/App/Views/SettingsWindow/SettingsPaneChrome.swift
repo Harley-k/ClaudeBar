@@ -17,11 +17,11 @@ struct SettingsPane<Content: View>: View {
         ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
+                    Text(AppLocalization.text(title))
                         .font(theme.displayFont(size: theme.displayFontName == nil ? 21 : 26))
                         .foregroundStyle(theme.textPrimary)
 
-                    Text(subtitle)
+                    Text(AppLocalization.text(subtitle))
                         .font(theme.font(size: 12, weight: .medium))
                         .foregroundStyle(theme.textSecondary)
                 }
@@ -73,12 +73,12 @@ struct SettingsRow<Trailing: View>: View {
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(title)
+                Text(AppLocalization.text(title))
                     .font(theme.font(size: 13, weight: .semibold))
                     .foregroundStyle(theme.textPrimary)
 
                 if let subtitle {
-                    Text(subtitle)
+                    Text(AppLocalization.text(subtitle))
                         .font(theme.font(size: 11, weight: .medium))
                         .foregroundStyle(theme.textTertiary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -159,7 +159,7 @@ struct SettingsFieldLabel: View {
     @Environment(\.appTheme) private var theme
 
     var body: some View {
-        Text(text)
+        Text(AppLocalization.text(text))
             .font(theme.font(size: 9, weight: .semibold))
             .foregroundStyle(theme.textSecondary)
             .tracking(0.5)
@@ -211,7 +211,7 @@ private struct SegmentButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text(title)
+            Text(AppLocalization.text(title))
                 .font(theme.font(size: 11, weight: isSelected ? .semibold : .medium))
                 .foregroundStyle(isSelected ? theme.textPrimary : theme.textSecondary)
                 .padding(.horizontal, 12)
@@ -269,7 +269,7 @@ struct SettingsActionButton: View {
                     Image(systemName: iconName)
                         .font(.system(size: 11, weight: .semibold))
                 }
-                Text(title)
+                Text(AppLocalization.text(title))
                     .font(theme.font(size: 11, weight: .semibold))
             }
             .foregroundStyle(style == .secondary ? theme.textPrimary : theme.textOnStatus)
@@ -302,7 +302,7 @@ struct SettingsTextField: View {
     @Environment(\.appTheme) private var theme
 
     var body: some View {
-        TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(theme.textTertiary))
+        TextField("", text: $text, prompt: Text(AppLocalization.text(placeholder)).foregroundStyle(theme.textTertiary))
             .textFieldStyle(.plain)
             .font(theme.font(size: 12, weight: .medium))
             .foregroundStyle(theme.textPrimary)
