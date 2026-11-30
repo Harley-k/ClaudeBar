@@ -17,7 +17,7 @@ struct AboutPane: View {
     var body: some View {
         SettingsPane(
             title: "About",
-            subtitle: "Version \(appVersion) (\(appBuild))"
+            subtitle: AppLocalization.format("Version %@ (%@)", appVersion, appBuild)
         ) {
             VStack(spacing: 14) {
                 Image("AppLogo")
